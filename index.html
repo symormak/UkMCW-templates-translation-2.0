@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="ejxvK8Ie2dBM0C4aTsTLEfblhNbYRHGN5B7D4MweLUs" />
+    <title>Перекладач Minecraft Wiki</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="icon" href="img/logo.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/addon/mode/simple.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.5/theme/dracula.min.css">
+</head>
+<body>
+    <div id="cookie-banner">
+    	<div>Ми використовуємо LocalStorage для покращення вашого досвіду на нашому сайті (Пізніше ви зможете змінити свій вибір у налаштуваннях)</div>
+        <button id="agree-btn">Прийняти</button>
+        <button id="disagree-btn">Відхилити</button>
+    </div>
+    <div id="loading-screen">
+    	Завантаження…
+    	<span>Зачекайте, доки завантажаться необхідні ресурси</span>
+    	<progress id="progress-bar" value="0" max="40"> 0% </progress>
+    </div>
+    <div id="loading-window">
+    	<span>Спробуйте перезавантажити сторінку, якщо завантаження задовге</span>
+    </div>
+    <header class="header">
+        <a href="https://uk.minecraft.wiki" class="button">
+        	<svg class="header-img" width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><polygon points="100,85 175,50 175,95 100,130" fill="#00428B" /><polygon points="100,10 175,50 100,85 100,130 25,95 25,50" fill="#0261CA" /><polygon points="100,130 175,95 175,140 100,180" fill="#B39700" /><polygon points="100,130 25,95 25,140 100,180" fill="#FFD700" /><polygon points="100,10 175,50 175,140 100,180 25,140 25,50" fill="transparent" stroke="black" stroke-width="10" class="svg-wiki" /><line x1="25" y1="50" x2="100" y2="85" stroke="black" stroke-width="10" class="svg-wiki" /><line x1="175" y1="50" x2="100" y2="85" stroke="black" stroke-width="10" class="svg-wiki" /><line x1="25" y1="95" x2="100" y2="130" stroke="black" stroke-width="10" class="svg-wiki" /><line x1="175" y1="95" x2="100" y2="130" stroke="black" stroke-width="10" class="svg-wiki" /><line  x1="100" y1="85" x2="100" y2="180" stroke="black" stroke-width="10" class="svg-wiki" /></svg>
+			Перейти до Minecraft Wiki
+		</a>
+        <a href="https://discord.gg/japqvP7" class="svg-parent button">
+        <svg class="header-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 71 55" fill="none" width="71" height="55"><path class="svg" d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z" /></svg>
+    	Дискорд Minecraft Wiki</a>
+        <a href="https://t.me/Yuriioptg" class="button">Зв’язок / Звітувати помилку</a>
+        <button class="settings-button toggle-button" onclick="toggleMenu()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-.19a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h.19a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.06a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v.19a1.65 1.65 0 0 0 1 1.51h.06a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.06a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-.19a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+    </header>
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    <div class="settings-menu" id="settingsMenu">
+    	<h1>НАЛАШТУВАННЯ</h1>
+	    <h2>Тема</h2>
+	    <label for="bg-color">Колір фону/тексту кнопок:</label>
+	    <input type="color" id="bg-color" name="bg-color" value="#0000FF" onchange="presetChoice()">
+	    <br><br>
+	    <label for="text-color">Колір тексту/фону кнопок:</label>
+	    <input type="color" id="text-color" name="text-color" value="#FFFF00" onchange="presetChoice()">
+	    <br><br>
+	    <label for="btn-hover-bg-color">Колір фону наведення на кнопки:</label>
+	    <input type="color" id="btn-hover-bg-color" name="btn-hover-bg-color" value="#A69D00" onchange="presetChoice()">
+	    <br><br>
+	    <label for="btn-hover-text-color">Колір тексту наведення на кнопки:</label>
+	    <input type="color" id="btn-hover-text-color" name="btn-hover-text-color" value="#FFFFFF" onchange="presetChoice()">
+	    <br><br>
+	    <label for="link-color">Колір посилань:</label>
+	    <input type="color" id="link-color" name="link-color" value="#FF0000" onchange="presetChoice()">
+	    <br><br>
+	    <label for="link-hover-color">Колір посилань при наведенні:</label>
+	    <input type="color" id="link-hover-color" name="link-hover-color" value="#A60000" onchange="presetChoice()">
+	    <br><br>
+	    <span>Тема текстових полей:</span>
+	    <br>
+	    <button class="textareas-color-button" onclick="setTheme('default')">Усталена (Світла)</button>
+	    <button class="textareas-color-button" onclick="setTheme('dracula')">Дракула (Темна)</button>
+	    <h3>Шаблони</h3>
+	    <button class="pers-presets-button" onclick="presetChoice('#ffffa3', '#0000a3', '#00ffff', '#0000a3', '#ff0000', '#a60000'); setTheme('default');">Світла тема</button>
+	    <button class="pers-presets-button" onclick="presetChoice('#000033', '#0040ff', '#20367e', '#ffffff', '#00ffe1', '#ffffff'); setTheme('dracula');">Темна тема</button>
+	    <button class="pers-presets-button" onclick="presetChoice('#000000', '#bababa', '#808080', '#bababa', '#ffffff', '#b0b0b0'); setTheme('dracula');">Темніша тема</button>
+	    <h2>LocalStorage</h2>
+	    Зберігати дані в localStorage?<br><input type="checkbox" class="settings-checkbox" id="cookies-checkbox">
+		<div id="local-storage-req">
+		    <h2>Інше</h2>
+		    Вантажити версії Java: <select name="choice-load-java" id="choice-load-java">
+				<option value="all">усі</option>
+				<option value="major">мажорні</option>
+				<option value="last">лише останню</option>
+			</select> <span class="link-text">*</span>
+		    Вантажити версії Bedrock: <select name="choice-load-bedrock" id="choice-load-bedrock">
+				<option value="all">усі</option>
+				<option value="last">лише останню</option>
+			</select> <span class="link-text">*</span>
+			<i><small>Пришвидшить завантаження сторінки</small></i>
+
+			<br><br>Показувати екран завантаження? <span class="link-text">*</span><br><input type="checkbox" class="settings-checkbox" id="loading-screen-checkbox" checked>
+
+
+			<p class="link-text">* — Вимагає перезавантаження сторінки</p>
+		</div>
+  	</div>
+  	<main class="content-container">
+	    <div class="tab-buttons">
+	        <button id="mc-tmp" class="tab-btn tab-btn-active" onclick="openTab('tab1', 'mc-tmp')">
+	        	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30"><rect x="12" y="8" width="40" height="48" rx="4" ry="4" fill="none" stroke="#000" stroke-width="3"/><line x1="16" y1="16" x2="48" y2="16" stroke="#000" stroke-width="3"/><line x1="16" y1="24" x2="48" y2="24" stroke="#000" stroke-width="3"/><line x1="16" y1="32" x2="40" y2="32" stroke="#000" stroke-width="3"/><path d="M32 48 L48 32 L40 24 L24 40 Z" fill="none" stroke="#000" stroke-width="3"/><line x1="36" y1="36" x2="40" y2="40" stroke="#000" stroke-width="3"/></svg>
+	        	<span>Переклад шаблонів</span>
+	        </button>
+	        <button id="mc-name" class="tab-btn" onclick="openTab('tab2', 'mc-name')">
+	        	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30"><path d="M12 16 H52 V48 H12 Z" fill="none" stroke="#000" stroke-width="3"/><line x1="12" y1="32" x2="52" y2="32" stroke="#000" stroke-width="3"/><rect x="12" y="8" width="40" height="48" rx="4" ry="4" fill="none" stroke="#000" stroke-width="3"/><line x1="16" y1="20" x2="48" y2="20" stroke="#000" stroke-width="3"/><line x1="16" y1="28" x2="48" y2="28" stroke="#000" stroke-width="3"/><line x1="16" y1="44" x2="48" y2="44" stroke="#000" stroke-width="3"/></svg>
+	        	<span>Переклад внутрішньоігрових назв</span>
+	    	</button>
+	        <button id="mc-name-search" class="tab-btn" onclick="openTab('tab3', 'mc-name-search')">
+	        	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30"><rect x="10" y="20" width="30" height="24" fill="none" stroke="#000" stroke-width="3"/><line x1="14" y1="26" x2="34" y2="26" stroke="#000" stroke-width="3"/><line x1="14" y1="34" x2="34" y2="34" stroke="#000" stroke-width="3"/><circle cx="46" cy="34" r="8" fill="none" stroke="#000" stroke-width="3"/><line x1="50" y1="38" x2="56" y2="44" stroke="#000" stroke-width="3"/></svg>
+				<span>Пошук серед внутрішньоігрових назв</span>
+	    	</button>
+	        <button id="mc-name-compare" class="tab-btn" onclick="openTab('tab4', 'mc-name-compare')">
+	        	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30"><rect x="8" y="12" width="22" height="40" fill="none" stroke="#000" stroke-width="3"/><rect x="34" y="12" width="22" height="40" fill="none" stroke="#000" stroke-width="3"/><line x1="14" y1="20" x2="26" y2="20" stroke="#000" stroke-width="3"/><line x1="40" y1="20" x2="52" y2="20" stroke="#000" stroke-width="3"/><line x1="18" y1="28" x2="22" y2="28" stroke="#000" stroke-width="3"/><line x1="42" y1="28" x2="46" y2="28" stroke="#000" stroke-width="3"/><polyline points="30,28 36,32 30,36" fill="none" stroke="#000" stroke-width="3"/></svg>
+	        	<span>Порівняння мовних файлів</span>
+	        </button>
+	        <button id="mc-datamodules" class="tab-btn" onclick="openTab('tab5', 'mc-datamodules')">
+	        	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30"><rect x="8" y="12" width="48" height="40" rx="4" ry="4" fill="none" stroke="#000" stroke-width="3"/><line x1="16" y1="16" x2="16" y2="48" stroke="#000" stroke-width="3"/><line x1="24" y1="16" x2="24" y2="48" stroke="#000" stroke-width="3"/><line x1="24" y1="48" x2="32" y2="48" stroke="#000" stroke-width="3"/><line x1="32" y1="16" x2="32" y2="48" stroke="#000" stroke-width="3"/><line x1="40" y1="16" x2="40" y2="48" stroke="#000" stroke-width="3"/><line x1="40" y1="16" x2="48" y2="16" stroke="#000" stroke-width="3"/><line x1="48" y1="16" x2="48" y2="48" stroke="#000" stroke-width="3"/></svg>
+	        	<span>Переклад модулів даних</span>
+	        </button>
+
+	        <button id="thanks-tab" class="tab-btn tab-btn-right" onclick="openTab('tab-last', 'thanks-tab')">
+	        	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" stroke="red" fill="none" stroke-width="3"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+	        </button>
+	    </div>
+	    <div class="non-btn-content">
+
+
+		    <!-- ПЕРЕКЛАД ШАБЛОНІВ -->
+
+
+		    <div class="template-selection-container tab tab-content" id="tab1" style="display: flex;">
+		    	<div class="template-selection">
+		    		<h1>Переклад вікі</h1>
+		    		<h2>Переклад шаблонів</h2>
+			        <form class="templates-form">
+			        	<p>Виберіть шаблон:</p>
+						<div class="templates-columns">
+				            <input type="radio" class="radio" id="auto" name="templates" value="Автоматично" checked>
+				            <label for="auto">Автоматично</label>
+				            <br>
+				            <input type="radio" class="radio" id="id" name="templates" value="ID таблиця">
+				            <label for="id">ID таблиця (ID table)</label>
+					        <br>
+				            <input type="radio" class="radio" id="sound" name="templates" value="Звукова таблиця">
+				            <label for="sound">Звукова таблиця (Sound table)</label>
+				            <br>
+				            <input type="radio" class="radio" id="vn" name="templates" value="Картка версії">
+				            <label for="vn">Картка версії (Infobox version)</label>
+				            <br>
+				            <input type="radio" class="radio" id="entity" name="templates" value="Картка сутности">
+				            <label for="entity">Картка сутности (Infobox entity)</label>
+				            <br>
+				            <input type="radio" class="radio" id="block" name="templates" value="Картка блока">
+				            <label for="block">Картка блока (Infobox block)</label>
+				            <br>
+				            <input type="radio" class="radio" id="drops" name="templates" value="Таблиця дропу">
+				            <label for="drops">Таблиця дропу (DropsTable)</label>
+				            <br>
+				            <input type="radio" class="radio" id="historyTable" name="templates" value="ТаблицяІсторії">
+				            <label for="historyTable">ТаблицяІсторії (HistoryTable)</label>
+				            <br>
+				            <input type="radio" class="radio" id="looming" name="templates" value="Ткацтво">
+				            <label for="looming">Ткацтво (Looming)</label>
+				            <br>
+				            <input type="radio" class="radio" id="biome" name="templates" value="Картка біому">
+				            <label for="biome">Картка біому (Infobox biome)</label>
+				            <br>
+				            <input type="radio" class="radio" id="spawnTable" name="templates" value="Таблиця появи">
+				            <label for="spawnTable">Таблиця появи (Spawn table)</label>
+				            <br>
+				            <input type="radio" class="radio" id="item" name="templates" value="Картка предмета">
+				            <label for="item">Картка предмета (Infobox item)</label>
+				            <br>
+				            <input type="radio" class="radio" id="itemEntity" name="templates" value="Картка предмета-сутности">
+				            <label for="itemEntity">Картка предмета-сутности<br>(Infobox item entity)</label>
+				            <br>
+				            <input type="radio" class="radio" id="character" name="templates" value="Картка персонажа">
+				            <label for="character">Картка персонажа (Infobox character)</label>
+				            <br>
+				            <input type="radio" class="radio" id="profession" name="templates" value="Картка професії">
+				            <label for="profession">Картка професії (Infobox profession)</label>
+				            <br>
+				            <input type="radio" class="radio" id="trade" name="templates" value="ТаблицяТоргівлі">
+				            <label for="trade">ТаблицяТоргівлі (TradeTable)</label>
+							<br>
+				            <input type="radio" class="radio" id="command" name="templates" value="Картка команди">
+				            <label for="command">Картка команди (Infobox command)</label>
+							<br>
+				            <input type="radio" class="radio" id="result_table" name="templates" value="Таблиця результату">
+				            <label for="result_table">Таблиця результату (Result table)</label>
+							<br>
+				            <input type="radio" class="radio" id="output_table" name="templates" value="Таблиця виходу">
+				            <label for="output_table">Таблиця виходу (Output table)</label>
+							<br>
+				            <input type="radio" class="radio" id="arg_desc" name="templates" value="Опис аргументу">
+				            <label for="arg_desc">Опис аргументу (Arg desc)</label>
+							<br>
+							<input type="radio" class="radio" id="entityDungeons" name="templates" value="Картка сутности Dungeons">
+							<label for="entityDungeons">Картка сутности Dungeons<br>(Infobox Dungeons entity)</label>
+							<br>
+							<input type="radio" class="radio" id="enchantmentDungeonsII" name="templates" value="Картка чарів Dungeons II">
+							<label for="enchantmentDungeonsII">Картка чарів Dungeons II<br>(Infobox Dungeons II enchantment)</label>
+						</div>
+			        </form>
+		    	</div>
+				<div class="container">
+			        <textarea id="textareaInput" class="input"></textarea>
+			        <div class="buttons-tr">
+			        	<button class="button-clear" onclick="getLink(1);"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none"><path d="M3882 5106 c-158 -31 -296 -84 -416 -163 -50 -33 -195 -170 -499 -472 -396 -395 -429 -430 -443 -476 -30 -102 13 -202 107 -249 31 -15 69 -26 93 -26 87 1 110 20 541 449 401 400 412 409 495 450 123 59 193 74 320 68 67 -3 129 -12 170 -26 190 -61 352 -224 413 -416 18 -57 22 -93 22 -195 0 -139 -10 -182 -73 -305 -32 -64 -94 -129 -771 -807 l-736 -736 -95 -45 c-112 -54 -170 -67 -288 -67 -152 0 -289 51 -413 153 -36 30 -76 60 -89 67 -102 55 -232 12 -285 -93 -27 -55 -31 -99 -14 -162 21 -79 213 -233 378 -305 347 -151 760 -104 1060 120 99 73 1529 1512 1577 1585 88 137 141 272 169 432 65 375 -97 780 -408 1014 -106 80 -256 152 -382 185 -125 32 -322 41 -433 20z"/><path d="M2102 3326 c-177 -34 -333 -101 -461 -197 -107 -80 -1406 -1386 -1457 -1464 -153 -237 -212 -499 -169 -761 20 -127 49 -214 107 -326 185 -355 551 -578 949 -578 212 0 457 82 628 210 36 27 224 208 417 402 348 349 352 354 363 407 13 63 2 117 -36 173 -31 46 -111 88 -167 88 -85 -1 -113 -23 -481 -389 -373 -371 -392 -385 -545 -437 -83 -28 -281 -27 -375 3 -192 61 -355 223 -416 413 -14 41 -23 103 -26 170 -6 127 8 196 68 320 l41 85 677 676 676 677 85 41 c110 53 184 71 291 71 159 0 294 -49 420 -154 85 -71 123 -89 184 -89 89 0 159 46 196 128 22 46 24 92 7 146 -36 122 -307 304 -543 365 -124 32 -321 41 -433 20z"/></g></svg></button>
+			        	<button class="button-tr" id="button-tr1" onclick="translatetext();">П<br>е<br>р<br>е<br>к<br>л<br>а<br>с<br>т<br>и</button>
+			        	<button class="button-clear" onclick="clearTextareas(1);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path><path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button>
+			        </div>
+			        <div class="taContainer">
+			            <textarea id="textareaOutput" class="input" readonly></textarea>
+			            <button class="button-copy" onclick="copy(1)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+			        </div>
+			    </div>
+
+			    <hr>
+
+			    <div class="get-interwiki">
+			    	<div class="interwiki-intro">
+		    			<h2>Отримати інтервікі</h2>
+		    			<span>Введіть англійську назву(и) статті для перекладу (між [[ та ]]):</span>
+		    		</div>
+			        <div class="interwikiTaContainer">
+				        <textarea id="textareaInputInterwiki" class="input"></textarea>
+			    		<button class="button-tr" id="interwiki-button">П<br>е<br>р<br>е<br>к<br>л<br>а<br>с<br>т<br>и</button>
+				        <textarea id="textareaOutputInterwiki" class="input" readonly></textarea>
+			        </div>
+		    	</div>
+		    </div>
+
+
+		    <!-- ПЕРЕКЛАД ВНУТРІШНЬОІГРОВИХ НАЗВ -->
+
+
+		    <div class="translate-names tab tab-content" style="display: none;" id="tab2">
+		    	<div class="translate-names-a">
+			    	<div class="template-selection">
+				    	<h2>Переклад внутрішньоігрових назв</h2>
+				        <form class="editions-form">
+				            <p>Виберіть видання/гру:</p>
+				            <input type="radio" class="radio" id="java" name="editions" value="Java Edition" checked>
+				            <label for="java">Java Edition: </label>
+					    	<select name="version-choice-java" id="version-choice-java">
+					    		<option value="Зачекайте…">Зачекайте…</option>
+					    	</select>
+					    	<br>
+				            <input type="radio" class="radio" id="bedrock" name="editions" value="Bedrock Edition">
+				            <label for="bedrock">Bedrock Edition: </label>
+					    	<select name="version-choice-bedrock" id="version-choice-bedrock">
+					    		<option value="Зачекайте…">Зачекайте…</option>
+					    	</select>
+					    	<br>
+				            <input type="radio" class="radio" id="earth" name="editions" value="Minecraft Earth">
+				            <label for="earth">Minecraft Earth: 0.33.0</label>
+					    	<br>
+				            <input type="radio" class="radio" id="legends" name="editions" value="Minecraft Legends">
+				            <label for="legends">Minecraft Legends: 1.18.19068</label>
+					    	<br>
+				            <input type="radio" class="radio" id="education" name="editions" value="Minecraft Education">
+				            <label for="education">Minecraft Education: 1.21.202.0</label>
+				        </form>
+				        <div class="advRepl">
+							<input id="advanced-replacement" type="checkbox">
+					        <label for="advanced-replacement">Розширена заміна</label>
+				        </div>
+			    	</div>
+		    	</div>
+				<div class="container">
+			        <textarea id="textareaInput2" class="input"></textarea>
+			        <div class="buttons-tr">
+			        	<button class="button-clear" onclick="getLink(2);"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none"><path d="M3882 5106 c-158 -31 -296 -84 -416 -163 -50 -33 -195 -170 -499 -472 -396 -395 -429 -430 -443 -476 -30 -102 13 -202 107 -249 31 -15 69 -26 93 -26 87 1 110 20 541 449 401 400 412 409 495 450 123 59 193 74 320 68 67 -3 129 -12 170 -26 190 -61 352 -224 413 -416 18 -57 22 -93 22 -195 0 -139 -10 -182 -73 -305 -32 -64 -94 -129 -771 -807 l-736 -736 -95 -45 c-112 -54 -170 -67 -288 -67 -152 0 -289 51 -413 153 -36 30 -76 60 -89 67 -102 55 -232 12 -285 -93 -27 -55 -31 -99 -14 -162 21 -79 213 -233 378 -305 347 -151 760 -104 1060 120 99 73 1529 1512 1577 1585 88 137 141 272 169 432 65 375 -97 780 -408 1014 -106 80 -256 152 -382 185 -125 32 -322 41 -433 20z"/><path d="M2102 3326 c-177 -34 -333 -101 -461 -197 -107 -80 -1406 -1386 -1457 -1464 -153 -237 -212 -499 -169 -761 20 -127 49 -214 107 -326 185 -355 551 -578 949 -578 212 0 457 82 628 210 36 27 224 208 417 402 348 349 352 354 363 407 13 63 2 117 -36 173 -31 46 -111 88 -167 88 -85 -1 -113 -23 -481 -389 -373 -371 -392 -385 -545 -437 -83 -28 -281 -27 -375 3 -192 61 -355 223 -416 413 -14 41 -23 103 -26 170 -6 127 8 196 68 320 l41 85 677 676 676 677 85 41 c110 53 184 71 291 71 159 0 294 -49 420 -154 85 -71 123 -89 184 -89 89 0 159 46 196 128 22 46 24 92 7 146 -36 122 -307 304 -543 365 -124 32 -321 41 -433 20z"/></g></svg></button>
+			        	<button class="button-tr button-tr2" id="button-tr2" onclick="translateNames();">П<br>е<br>р<br>е<br>к<br>л<br>а<br>с<br>т<br>и</button>
+			        	<button class="button-clear" onclick="clearTextareas(2);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path><path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button>
+			        </div>
+			        <div class="taContainer">
+			            <textarea id="textareaOutput2" class="input" readonly></textarea>
+			            <button class="button-copy" onclick="copy(2)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+			        </div>
+			    </div>
+		    </div>
+
+
+		    <!-- ПОШУК СЕРЕД ВНУТРІШНЬОІГРОВИХ НАЗВ -->
+
+
+		    <div class="names-search-container tab tab-content" style="display: none;" id="tab3">
+			    <h2>Пошук серед внутрішньоігрових назв</h2>
+		    	<div class="flex-dir-needed">
+		        	<div class="not-search-btn">
+	        			<div class="fdrow">
+	        				<div class="search-text-wrapper">
+					        	<span>Текст для пошуку:</span>
+					        	<div class="for-regex-container">
+						        	<span id="regex-slash" class="hidden">/</span>
+						        	<input id="text-to-search" type="text" class="search-text" name="search-text" placeholder="Введіть свій текст тут...">
+						        	<span id="regex-slash2" class="hidden">/g</span>
+					        	</div>
+	        				</div>
+	        				<button class="button-clear" onclick="getLink(3);"><svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none"><path d="M3882 5106 c-158 -31 -296 -84 -416 -163 -50 -33 -195 -170 -499 -472 -396 -395 -429 -430 -443 -476 -30 -102 13 -202 107 -249 31 -15 69 -26 93 -26 87 1 110 20 541 449 401 400 412 409 495 450 123 59 193 74 320 68 67 -3 129 -12 170 -26 190 -61 352 -224 413 -416 18 -57 22 -93 22 -195 0 -139 -10 -182 -73 -305 -32 -64 -94 -129 -771 -807 l-736 -736 -95 -45 c-112 -54 -170 -67 -288 -67 -152 0 -289 51 -413 153 -36 30 -76 60 -89 67 -102 55 -232 12 -285 -93 -27 -55 -31 -99 -14 -162 21 -79 213 -233 378 -305 347 -151 760 -104 1060 120 99 73 1529 1512 1577 1585 88 137 141 272 169 432 65 375 -97 780 -408 1014 -106 80 -256 152 -382 185 -125 32 -322 41 -433 20z"/><path d="M2102 3326 c-177 -34 -333 -101 -461 -197 -107 -80 -1406 -1386 -1457 -1464 -153 -237 -212 -499 -169 -761 20 -127 49 -214 107 -326 185 -355 551 -578 949 -578 212 0 457 82 628 210 36 27 224 208 417 402 348 349 352 354 363 407 13 63 2 117 -36 173 -31 46 -111 88 -167 88 -85 -1 -113 -23 -481 -389 -373 -371 -392 -385 -545 -437 -83 -28 -281 -27 -375 3 -192 61 -355 223 -416 413 -14 41 -23 103 -26 170 -6 127 8 196 68 320 l41 85 677 676 676 677 85 41 c110 53 184 71 291 71 159 0 294 -49 420 -154 85 -71 123 -89 184 -89 89 0 159 46 196 128 22 46 24 92 7 146 -36 122 -307 304 -543 365 -124 32 -321 41 -433 20z"/></g></svg></button>
+			        	</div>
+			        	<div class="global-search-container">
+				        	<input id="global-search" class="global-search" type="checkbox" checked>
+				        	<label for="global-search">Глобальний пошук</label>
+			        	</div>
+			        	<div class="global-search-container">
+				        	<input id="regex-search" class="global-search" type="checkbox">
+				        	<label for="regex-search">Вважати рядок <a href="https://uk.wikipedia.org/wiki/Регулярний_вираз">регулярним виразом</a></label>
+			        	</div>
+			        	<div class="global-search-container">
+				        	<input id="cs-search" class="global-search" type="checkbox" checked>
+				        	<label id="cs-search-lb" for="cs-search">Чутливий до регістру</label>
+			        	</div>
+		        	</div>
+		        	<button class="search-button" id="search-button" onclick="searchMatches();">Шукати</button>
+	        		<form class="editions-form">
+			            <p>Виберіть видання/гру:</p>
+			            <input type="radio" class="radio" id="java2" name="editions2" value="Java Edition" checked>
+			            <label for="java2">Java Edition: </label>
+				    	<select name="version-choice-java2" id="version-choice-java2">
+				    		<option value="Зачекайте…">Зачекайте…</option>
+				    	</select>
+				    	<br>
+			            <input type="radio" class="radio" id="bedrock2" name="editions2" value="Bedrock Edition">
+			            <label for="bedrock2">Bedrock Edition: </label>
+				    	<select name="version-choice-bedrock2" id="version-choice-bedrock2">
+				    		<option value="Зачекайте…">Зачекайте…</option>
+				    	</select>
+				    	<br>
+			            <input type="radio" class="radio" id="earth2" name="editions2" value="Minecraft Earth">
+			            <label for="earth2">Minecraft Earth: 0.33.0</label>
+				    	<br>
+			            <input type="radio" class="radio" id="legends2" name="editions2" value="Minecraft Legends">
+			            <label for="legends2">Minecraft Legends: 1.18.19068</label>
+				    	<br>
+			            <input type="radio" class="radio" id="education2" name="editions2" value="Minecraft Education">
+			            <label for="education2">Minecraft Education: 1.21.202.0</label>
+				    	<!--<select name="version-choice-education" id="version-choice-education">
+				    		<option value="1.21.202.0">1.21.202.0</option>
+				    	</select>-->
+			        </form>
+	        	</div>
+	        	<div id="results-container"></div>
+		    </div>
+
+
+		    <!-- ПОРІВНЯННЯ ФАЙЛІВ ПЕРЕКЛАДУ ВЕРСІЙ -->
+		    
+
+		    <div class="compare-container tab tab-content" id="tab4" style="display: none;">
+		    	<h2>Порівняння ігрових файлів</h2>
+		    	<div class="compare-wrapper">
+			    	<span>Виберіть видання: </span>
+			    	<select name="edition-choice-changes" id="edition-choice-changes">
+			    		<option value="Java Edition">Java Edition</option>
+			    		<option value="Bedrock Edition">Bedrock Edition</option>
+			    	</select>
+		    	</div>
+		    	<div class="compare-wrapper">
+		    		<span>Виберіть першу версію: </span>
+		    		<select name="compare-version-1" id="compare-version-1"></select>
+		    	</div>
+		    	<div class="compare-wrapper">
+		    		<span>Виберіть другу версію: </span>
+		    		<select name="compare-version-2" id="compare-version-2"></select>
+		    	</div>
+		        <button class="generate-button" id="generate-button" onclick="trackChanges();">Генерувати</button>
+		    	<div id="compare-results-container"></div>
+		    </div>
+
+
+		    <!-- ПЕРЕКЛАД ЗДОБИЧІ ЗІ СКРИНЬ -->
+
+
+		    <div class="datamodules-container tab tab-content" id="tab5" style="display: none;">
+
+			    <div class="datamodules-submodules-selection">
+		    		<h2>Переклад модулів даних</h2>
+
+		        	<form class="datamodules-submodules-form">
+			        	<p>Виберіть модуль для перекладу:</p>
+			            <input type="radio" class="radio" id="lc-items" name="datamodules-submodules" value="Здобич зі скринь/Предмети" checked>
+			            <label for="lc-items">Здобич зі скринь/Предмети</label>
+			            <br>
+			            <input type="radio" class="radio" id="lc-chests" name="datamodules-submodules" value="Здобич зі скринь/Скрині">
+			            <label for="lc-chests">Здобич зі скринь/Скрині</label>
+			        </form>
+			    </div>
+
+				<div class="container">
+			        <textarea id="textareaInput3" class="input"></textarea>
+			        <div class="buttons-tr">
+			        	<button class="button-tr" id="button-tr1" onclick="translateLootchest();">П<br>е<br>р<br>е<br>к<br>л<br>а<br>с<br>т<br>и</button>
+			        	<button class="button-clear" onclick="clearTextareas(3);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"></path><path d="M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button>
+			        </div>
+			        <div class="taContainer">
+			            <textarea id="textareaOutput3" class="input" readonly></textarea>
+			            <button class="button-copy" onclick="copy(3)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg></button>
+			        </div>
+			    </div>
+		    </div>
+
+
+		    <!-- ПОДЯКИ -->
+
+
+		    <div class="thanks-container tab tab-content" id="tab-last" style="display: none;">
+		    	<h1>ПОДЯКИ</h1>
+		    	<hr>
+		    	<h2>Головний розробник вебсайту</h2>
+		    	<ul>
+		    		<li><h3><a href="https://uk.minecraft.wiki/w/Користувач:MetroKopUA">MetroKopUA</a></h3></li>
+		    	</ul>
+				<hr>
+		    	<h2>Подальша підтримка вебсайту</h2>
+		    	<ul>
+		    		<li><h3><a href="https://uk.minecraft.wiki/w/Користувач:Mykytius">Mykytius</a></h3></li>
+		    	</ul>
+		    	<hr>
+		    	<h2>Контрибутори на GitHub</h2>
+		    	<ul>
+		    		<li><h3><a href="https://uk.minecraft.wiki/w/Користувач:Vil4ckc">Vil4ckc</a></h3></li>
+		    		<li><h3><a href="https://uk.minecraft.wiki/w/Користувач:SymORmaK">SymORmaK</a></h3></li>
+		    	</ul>
+		    	<hr>
+		    	<h2>Дозвіл на завантаження файлів Java зі свого репозиторію</h2>
+		    	<ul>
+		    		<li><h3><a href="https://github.com/InventivetalentDev">InventivetalentDev</a></h3></li>
+		    	</ul>
+		    	<hr>
+		    	<h2>За допомогу з початком розробки бота TG</h2>
+		    	<ul>
+		    		<li><h3><a href="https://uk.minecraft.wiki/w/Користувач:Matvix3">Matvix3</a></h3></li>
+		    	</ul>
+		    	<hr>
+		    	<h2>За прекрасну гру</h2>
+		    	<ul>
+		    		<li><h3>Mojang</h3></li>
+		    	</ul>
+		    </div>
+		</div>
+	</main>
+
+    <footer class="footer">
+        <div>© 2026 Створено користувачем <a href="https://uk.minecraft.wiki/w/Користувач:MetroKopUA">MetroKopUA</a> для спільноти Українськомовної <a href="https://uk.minecraft.wiki">Minecraft Wiki</a>. Усі права захищені.</div>
+    </footer>
+
+    <script src="js/arrays_config.js"></script>
+    <script src="js/translation.js"></script>
+    <script src="js/lootchest-translation.js"></script>
+    <script src="js/main.js"></script></body>
+</html>
