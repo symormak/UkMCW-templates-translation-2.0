@@ -2,9 +2,9 @@
 
 <b>https://symormak.github.io/UkMCW-templates-translation-2.0/</b>
 
-Раніше репозиторій належав @metrokop228, і вебсайт був розташований за посиланням https://metrokop228.github.io/UkMCW-templates-translation/ (репозиторій - https://github.com/METROKOP228/UkMCW-templates-translation)
+Раніше репозиторій належав @metrokop228 і вебсайт був розташований за посиланням https://metrokop228.github.io/UkMCW-templates-translation/ (репозиторій - https://github.com/METROKOP228/UkMCW-templates-translation)
 
-Якщо потрібна докладна інформація по використанню, заходіть у наш дискорд - <a href="https://discord.gg/japqvP7">Українськомовна Minecraft Wiki</a>
+Якщо потрібна докладна інформація з використання, заходьте на наш дискорд-сервер - <a href="https://discord.gg/japqvP7">Українськомовна Minecraft Wiki</a>
 
 <h1>Використання</h1>
 Докладна інформація щодо використання вебсайту
